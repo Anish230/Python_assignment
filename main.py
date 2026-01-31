@@ -36,18 +36,18 @@ def admin():
             select_usp =int(input("1.Update Stock\n2. Update Price\n"))
             if select_usp == 1:
                 target_name = input("Enter the name of the iteam for stock update\n")
-                with open("invertory.txt","r") as inventory:
-                    iteam_list = inventory.readline()
+                with open("inventory.txt","r") as inventory:
+                    iteam_list = inventory.readlines()
                 
                 found = False
-                with open("invertory.txt","w") as inventory:
-                    for line in iteam_list:
-                        clean_line = line.strip()
-                        if not clean_line:
+                with open("inventory.txt","w") as inventory:
+                    for line in iteam_list: # check every line in iteam_list with is inventory.txt
+                        clean_line = line.strip() # remove space 
+                        if not clean_line: # remove empty line 
                             continue
-                        parts = clean_line.split(",")
-                        name = parts[0]
-                        price = parts[1] if len(parts) > 1 else ""
+                        parts = clean_line.split(",") # it make it so then a "," come it create a array  
+                        name = parts[0] 
+                        price = parts[1] if len(parts) > 1 else "" # if there is no value it make so code runs and a value will be assinge later 
                         stock = parts[2] if len(parts) > 2 else ""
 
                         if name.lower() == target_name.lower():
@@ -55,20 +55,20 @@ def admin():
                             new_stock = input(f"Enter new stock amount (leave blank to keep '{stock}): \n")
                             if not new_stock:
                                 new_stock = stock
-                            inventory.write(f"{name},{price},{new_stock}\n")
+                            inventory.write(f"{name},{price},{new_stock}\n") 
                         else:
                             inventory.write(line)
                 if found:
-                    price("Stock Updated!!!!!!")
+                    print("Stock Updated!!!!!!")
                 else:
-                    price("Iteam not found")
+                    print("Iteam not found")
             elif select_usp == 2:
                 target_name = input("Enter the name of the iteam for price update\n")
-                with open("invertory.txt","r") as inventory:
-                    iteam_list = inventory.readline()
+                with open("inventory.txt","r") as inventory:
+                    iteam_list = inventory.readlines()
                 
                 found = False
-                with open("invertory.txt","w") as inventory:
+                with open("inventory.txt","w") as inventory:
                     for line in iteam_list:
                         clean_line = line.strip()
                         if not clean_line:
@@ -87,9 +87,9 @@ def admin():
                         else:
                             inventory.write(line)
                 if found:
-                    price("Stock Updated!!!!!!")
+                    print("Stock Updated!!!!!!")
                 else:
-                    price("Iteam not found")
+                    print("Iteam not found")
 
 
 
