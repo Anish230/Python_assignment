@@ -1,4 +1,42 @@
+def admin():
+    while True:
+        select=int(input("1. ADD & REMOVE Iteam \n2. Update Stock & Price\n3. Stock Report\n4. Exit\nUse Number to select: "))
+        if select == 1:
+            sajdnasj
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #-----------------------------------------------------------------------------------------------------------
+import os
+
+if os.path.isfile("inventory.txt") and os.path.isfile("sale.txt") and os.path.isfile("payment.txt") and os.path.isfile("suppliers.txt"):
+    print("all file are good")
+else:
+    print("oo!! no file or some are not there, Creating new one")
+    i = open("inventory.txt","w")
+    s = open("sale.txt","w")
+    p = open("payment.txt","w")
+    su = open("supplier.txt","w")
+    i.close
+    s.close
+    p.close
+    su.close
+
 user_n = str(input("Enter your Username: "))
 max_attempts = 3
 attempt = 0
@@ -6,7 +44,7 @@ attempt = 0
 if user_n == "admin" or user_n == "Admin":
     while attempt < max_attempts:
         if str(input("Enter your Password: ")) == "admin123":
-            #------ admin()
+            admin()
             print("pha")
             break
         else:
