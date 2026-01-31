@@ -32,9 +32,9 @@ def admin():
                     print("Iteam remove")
                 else:
                     print("Iteam not found")
-        elif select == 2:
+        elif select == 2: # to update stock and price
             select_usp =int(input("1.Update Stock\n2. Update Price\n"))
-            if select_usp == 1:
+            if select_usp == 1: # update stock
                 target_name = input("Enter the name of the iteam for stock update\n")
                 with open("inventory.txt","r") as inventory:
                     iteam_list = inventory.readlines()
@@ -47,7 +47,7 @@ def admin():
                             continue
                         parts = clean_line.split(",") # it make it so then a "," come it create a array  
                         name = parts[0] 
-                        price = parts[1] if len(parts) > 1 else "" # if there is no value it make so code runs and a value will be assinge later 
+                        price = parts[1] if len(parts) > 1 else "" # if there is no value it make so code runs and a value will be assinge later
                         stock = parts[2] if len(parts) > 2 else ""
 
                         if name.lower() == target_name.lower():
@@ -62,7 +62,7 @@ def admin():
                     print("Stock Updated!!!!!!")
                 else:
                     print("Iteam not found")
-            elif select_usp == 2:
+            elif select_usp == 2: # update price
                 target_name = input("Enter the name of the iteam for price update\n")
                 with open("inventory.txt","r") as inventory:
                     iteam_list = inventory.readlines()
