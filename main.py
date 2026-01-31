@@ -1,41 +1,120 @@
+import os
+#------------Anish part for admin----------------------------------------------------------------------------------------------
 def admin():
     while True:
         select=int(input("1. ADD & REMOVE Iteam \n2. Update Stock & Price\n3. Stock Report\n4. Exit\nUse Number to select: "))
-        if select == 1:
-            sajdnasj
+        if select == 1: # menu for admin
+            selectand = int(input("1.Add\n2.Remove\n"))
+            if selectand == 1: # menu for 1st add and remove
+                iteam_n = str(input("Enter the name of the iteam to add\n"))
+                iteam_p = str(input("Ether the price of the iteam\n"))
+                iteam_s = str(input("Ether the stock amount\n"))
+                with open("inventory.txt","a") as inventory: # this open in append mode to add iteam
+                    inventory.write(f"{iteam_n},{iteam_p},{iteam_s}\n")
+                print("Iteam is added")
+            elif selectand == 2:
+                remove_iteam =str(input("Enter the name of the iteam to remove\n"))
+                # Read all iteam
+                remove = []
+                with open("inventory","r") as inventory:
+                    remove = inventory.readlines()
+                found = False # use to know it iteam is in the inventory
+                with open("inventory","w") as inventory:
+                    for line in remove:
+                        clean_line = line.strip()
+                        if clean_line: # ignore empty lines
+                            name = clean_line.split(",")[0]
+                            if name.lower() != remove_iteam.lower():
+                                inventory.write(line)
+                            else:
+                                found = True
+                if found:
+                    print("Iteam remove")
+                else:
+                    print("Iteam not found")
+        elif select == 2:
+            select_usp =int(input("1.Update Stock\n2. Update Price\n"))
+            if select_usp == 1:
+                target_name = input("Enter the name of the iteam for stock update\n")
+                with open("invertory.txt","r") as inventory:
+                    iteam_list = inventory.readline()
+                
+                found = False
+                with open("invertory.txt","w") as inventory:
+                    for line in iteam_list:
+                        clean_line = line.strip()
+                        if not clean_line:
+                            continue
+                        parts = clean_line.split(",")
+                        name = parts[0]
+                        price = parts[1] if len(parts) > 1 else ""
+                        stock = parts[2] if len(parts) > 2 else ""
 
+                        if name.lower() == target_name.lower():
+                            found = True
+                            new_stock = input(f"Enter new stock amount (leave blank to keep '{stock}): \n")
+                            if not new_stock:
+                                new_stock = stock
+                            inventory.write(f"{name},{price},{new_stock}\n")
+                        else:
+                            inventory.write(line)
+                if found:
+                    price("Stock Updated!!!!!!")
+                else:
+                    price("Iteam not found")
+            elif select_usp == 2:
+                target_name = input("Enter the name of the iteam for price update\n")
+                with open("invertory.txt","r") as inventory:
+                    iteam_list = inventory.readline()
+                
+                found = False
+                with open("invertory.txt","w") as inventory:
+                    for line in iteam_list:
+                        clean_line = line.strip()
+                        if not clean_line:
+                            continue
+                        parts = clean_line.split(",")
+                        name = parts[0]
+                        price = parts[1] if len(parts) > 1 else ""
+                        stock = parts[2] if len(parts) > 2 else ""
+
+                        if name.lower() == target_name.lower():
+                            found = True
+                            new_price = input(f"Enter new Price (leave blank to keep '{price}): \n")
+                            if not new_price:
+                                new_price = price
+                            inventory.write(f"{name},{new_price},{stock}\n")
+                        else:
+                            inventory.write(line)
+                if found:
+                    price("Stock Updated!!!!!!")
+                else:
+                    price("Iteam not found")
+
+
+
+
+
+
+                
+                
         
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #-----------------------------------------------------------------------------------------------------------
-import os
 
-if os.path.isfile("inventory.txt") and os.path.isfile("sale.txt") and os.path.isfile("payment.txt") and os.path.isfile("suppliers.txt"):
+
+if os.path.exists("inventory.txt") and os.path.exists("sale.txt") and os.path.exists("payment.txt") and os.path.exists("suppliers.txt"):
     print("all file are good")
 else:
     print("oo!! no file or some are not there, Creating new one")
-    i = open("inventory.txt","w")
-    s = open("sale.txt","w")
-    p = open("payment.txt","w")
-    su = open("supplier.txt","w")
-    i.close
-    s.close
-    p.close
-    su.close
+    i = open("inventory.txt","x")
+    s = open("sale.txt","x")
+    p = open("payment.txt","x")
+    su = open("suppliers.txt","x")
+    i.close()
+    s.close()
+    p.close()
+    su.close()
 
 user_n = str(input("Enter your Username: "))
 max_attempts = 3
